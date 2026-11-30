@@ -1,26 +1,53 @@
 # StegoVault — Secure Image Steganography
-A local Flask web application that encrypts a text message using Fernet and hides the encrypted payload in RGB image pixels using least-significant-bit (LSB) steganography.
 
-## Run on Windows
-```powershell
-py -3.13 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python app.py
-```
-Visit http://127.0.0.1:5000
+StegoVault is a web-based image steganography application that allows users to hide confidential messages inside digital images and recover them when needed. It combines image processing, cryptographic encryption, and a simple web interface to demonstrate secure data communication.
 
-If PowerShell activation is blocked:
-```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe app.py
-```
+The project is developed as a B.Tech Computer Science Engineering project.
 
-## API
-- GET `/api/health`
-- POST `/api/inspect` — multipart `image`
-- POST `/api/encode` — multipart `image`, `message`, `passphrase`; returns PNG
-- POST `/api/decode` — multipart `image`, `passphrase`; returns JSON
+## Features
 
-## Notes
-Use PNG for encoded images. JPEG recompression, resizing, filters or edits can destroy LSB payload. Educational project only, not an audited security tool.
+- Hide secret messages inside images using Least Significant Bit (LSB) steganography.
+- Encrypt messages before embedding them into images.
+- Recover hidden messages using the correct passphrase.
+- Image upload with preview.
+- Image information and storage capacity analysis.
+- Password-based encryption using Fernet.
+- Key derivation using PBKDF2-HMAC-SHA256.
+- Responsive user interface.
+- REST API for image encoding, decoding, and inspection.
+- Download processed images in PNG format.
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Backend programming |
+| Flask | Web application framework |
+| HTML5 | Page structure |
+| CSS3 | Interface styling |
+| JavaScript | Client-side interaction |
+| Pillow | Image processing |
+| Cryptography | Encryption and key derivation |
+| LSB Steganography | Hiding data inside image pixels |
+| Git & GitHub | Version control |
+| Vercel | Cloud deployment |
+
+## Project Structure
+
+```text
+StegoVault/
+│
+├── app.py
+├── requirements.txt
+├── README.md
+├── .gitignore
+├── .python-version
+│
+├── templates/
+│   └── index.html
+│
+├── static/
+│   ├── style.css
+│   └── app.js
+│
+└── public/
